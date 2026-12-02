@@ -11,9 +11,10 @@
   ];
   const PAGES = ["4", "6", "8", "10", "12", "13", "14", "16", "17", "18", "20", "22"];
   function wire() {
-    const sp = document.querySelector("#sp-contents"); if (!sp || sp.dataset.wired) return;
-    sp.dataset.wired = "1";
-    const lines = [...sp.querySelectorAll(".ln")];
+    /* desktop: one spread card; phone: the contents list sits on the second page card */
+    const cards = [...document.querySelectorAll("#sp-contents, #sp-contents-2")];
+    const lines = cards.flatMap(sp => sp.dataset.wired ? [] : (sp.dataset.wired = "1", [...sp.querySelectorAll(".ln")]));
+    if (!lines.length) return;
     const goto = id => { location.hash = id; };
     lines.forEach(el => {
       const t = el.textContent.trim();
